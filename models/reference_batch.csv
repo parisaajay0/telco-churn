@@ -1,0 +1,6 @@
+customerID,tenure,MonthlyCharges,TotalCharges,Contract,InternetService,PaymentMethod,ref_proba
+1777-JYQPJ,2,24.3,38.45,Month-to-month,DSL,Mailed check,0.4693158306562531
+5804-HYIEZ,70,106.05,7554.05,Month-to-month,Fiber optic,Electronic check,0.3589380491952209
+2969-WGHQO,7,69.45,477.05,One year,DSL,Electronic check,0.36323307690154194
+7354-OIJLX,9,75.85,724.65,Month-to-month,Fiber optic,Electronic check,0.6464000392191512
+5201-USSQZ,26,85.9,2196.45,Month-to-month,Fiber optic,Credit card (automatic),0.33060852547088937

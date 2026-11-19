@@ -1,0 +1,36 @@
+{
+  "selected_model": "forest-depth8",
+  "selection_rule": "highest validation average_precision, baseline excluded",
+  "data_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "split_seed": 42,
+  "allocation_file": "data\\processed\\split_seed42.json",
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Contract",
+    "InternetService",
+    "PaymentMethod"
+  ],
+  "positive_class": "Churn = Yes -> 1",
+  "class_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "threshold": 0.5,
+  "validation_metrics": {
+    "val_average_precision": 0.6702766760733004,
+    "val_precision": 0.6608391608391608,
+    "val_recall": 0.5053475935828877,
+    "val_f1": 0.5727272727272728,
+    "val_accuracy": 0.7998580553584103,
+    "val_tn": 938,
+    "val_fp": 97,
+    "val_fn": 185,
+    "val_tp": 189
+  },
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.9.1"
+  }
+}
