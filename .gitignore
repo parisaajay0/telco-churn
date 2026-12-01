@@ -189,3 +189,13 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# MLflow
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
+
+# Local backup
+README.local.bak
+reports/tp03_runs.csv
