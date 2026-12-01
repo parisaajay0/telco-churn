@@ -56,5 +56,54 @@ A short description of the project.
     │
     └── plots.py                <- Code to create visualizations
 ```
+## TP02 and TP03: training, tracking and inference
 
+### Setup
+    uv sync
+
+Place the original CSV at `data/raw/telco.csv` (it is not stored in Git).
+
+### TP02: train without tracking
+    uv run python -m telco_churn.train
+    uv run python -m telco_churn.predict
+    uv run python -m telco_churn.checks
+
+Writes `models/pipeline.joblib`, `models/metadata.json` and `reports/comparison.csv`.
+
+### TP03: MLflow tracking and registry
+Terminal 1 (keep it running, from the project root):
+
+    uv run mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts
+
+Terminal 2:
+
+    uv run python -m telco_churn.train_tracked
+    uv run python -m telco_churn.register models:/<logged model URI printed by training>
+    uv run python -m telco_churn.predict_registered
+
+The UI is at http://127.0.0.1:5000. Commit your changes before the final training
+run, because each run records the Git commit and whether the tree was dirty.
+
+### Where tracking data is stored
+- `mlflow.db`: run metadata, parameters, metrics, tags, dataset records and the
+  model registry (names, versions, aliases).
+- `mlartifacts/`: model files, confusion matrices and `provenance.json`.
+
+Both are local and are excluded from Git. Always restart the server from the
+project root with the same command, or the runs will not be found.
+
+### Recovering the selected model
+The registered model is `telco-churn`, alias `candidate`. With the server running:
+
+    mlflow.sklearn.load_model("models:/telco-churn@candidate")
+
+`telco_churn.predict_registered` does this without calling `fit`.
+
+### Limitations
+A run ID or local model URI is not enough for a classmate on another machine.
+They also need `mlflow.db`, `mlartifacts/`, the same code, the locked
+environment (`uv.lock`) and the original CSV (the hash identifies it but does
+not store it). Sharing a team server or exporting the artifacts is future work.
+Results come from one split, so differences between candidates are not proven
+to be significant. The test set was not used.
 --------
